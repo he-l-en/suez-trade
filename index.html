@@ -200,9 +200,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 <div class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><p class="eyebrow">苏伊士运河自然实验</p><h1>运河关闭，<br><span class="headline-line">贸易如何改变？</span></h1><p class="lede">当船只绕行非洲，航行时间的变化会怎样影响双边贸易与人均收入？</p><p class="hero-meta">比较三个阶段，看看经苏伊士的航线如何变化，以及不经运河的航线为什么保持不变。</p></div>
 <div>
-<figure class="map"><div class="mapbar"><strong>欧洲至南亚航线</strong><div class="segment" role="group" aria-label="切换运河状态"><button type="button" data-mode="open" aria-pressed="true">运河开放</button><button type="button" data-mode="closed" aria-pressed="false">运河关闭</button></div></div>
+<figure class="map"><div class="mapbar"><strong>苏伊士运河航线对照</strong><div class="segment" role="group" aria-label="切换运河状态"><button type="button" data-mode="open" aria-pressed="true">运河开放</button><button type="button" data-mode="closed" aria-pressed="false">运河关闭</button></div></div>
 <canvas id="route" width="1520" height="980" role="img" aria-label="运河开放，示意航线经苏伊士运河">欧洲至南亚航线示意。运河开放时经苏伊士运河，关闭时绕行非洲南端。</canvas>
-<figcaption class="mapnote"><ul class="route-legend" aria-label="航线图例"><li><i aria-hidden="true"></i>欧洲至南亚航线</li><li><i aria-hidden="true"></i>不经运河的示意航线 · 里斯本至佛得角明德卢港</li></ul><span id="route-note" aria-live="polite">关闭前，欧洲至南亚的示意航线经过苏伊士运河。</span><small>航线均为示意。虚线展示一条无需经过苏伊士运河的航线。海岸线来源为 Natural Earth。</small></figcaption></figure>
+<figcaption class="mapnote"><ul class="route-legend" aria-label="航线图例"><li><i aria-hidden="true"></i>欧洲至南亚航线</li><li><i aria-hidden="true"></i>不经运河的示意航线 · 德班至科伦坡</li></ul><span id="route-note" aria-live="polite">关闭前，欧洲至南亚的示意航线经过苏伊士运河。</span><small>航线均为示意。虚线展示一条无需经过苏伊士运河的航线。海岸线来源为 Natural Earth。</small></figcaption></figure>
 <ol class="dates phase-dates" aria-label="按历史阶段查看航线">
 <li><button type="button" data-event="before" aria-pressed="true"><strong>1967年关闭前</strong><span>可经苏伊士</span></button></li>
 <li><button type="button" data-event="closed" aria-pressed="false"><time datetime="1967-06-05">1967年6月5日</time><span>运河关闭</span></button></li>
@@ -348,7 +348,7 @@ function paintChart() {
   mapLabel(bg,'非洲',[13,10],32,'#c5d9cf');
   mapLabel(bg,'南亚',[71,33],24,'#cadfd4');
   mapLabel(bg,'大西洋',[-27,-17],19,'#a9c5ce',{weight:450});
-  mapLabel(bg,'印度洋',[67,-17],20,'#a9c5ce',{weight:450});
+  mapLabel(bg,'印度洋',[80,-20],20,'#a9c5ce',{weight:450});
   const [cx,cy] = project([-25,47]);
   bg.strokeStyle='#b3cbd0'; bg.lineWidth=1.3;
   bg.beginPath(); bg.moveTo(cx,cy+16); bg.lineTo(cx,cy-12); bg.lineTo(cx-5,cy-4);
@@ -361,7 +361,7 @@ const europe = [4.1,52.0];
 const southAsia = [72.8,18.9];
 const suez = [32.4,30.2];
 const cape = [19,-35.2];
-const referenceRoute = [[-9.16,38.65],[-13.2,37.1],[-18.4,32.5],[-23.1,24.5],[-25.0,16.88]];
+const referenceRoute = [[31.04,-29.87],[35.7,-30.8],[46.2,-31.9],[57,-28.3],[67.2,-22.1],[74.7,-13],[78.6,-4],[79.85,6.95]];
 const shared = [europe,[1.7,51.3],[-1.7,49.9],[-5.1,48.4],[-9.4,43.4],[-10,37.2]];
 const routeCoordinates = {
   open:[...shared,[-6.1,35.9],[-3,36],[3,37.4],[9.7,37.5],[13,36.8],[20,34.3],[27,32.8],[31.9,31.4],suez,[33.5,28.1],[37,23],[40.8,17.6],[43.6,12.4],[49,11.6],[59,12.8],[67.1,15.6],southAsia],
@@ -417,12 +417,12 @@ function render() {
   g.beginPath();
   g.moveTo(...comparison[0]);
   comparison.slice(1).forEach(point=>g.lineTo(...point));
-  g.strokeStyle='#9acbc3';g.lineWidth=3;g.setLineDash([7,5]);g.stroke();
+  g.strokeStyle='#9acbc3';g.lineWidth=3.6;g.setLineDash([8,5]);g.stroke();
   g.restore();
   mark(referenceRoute[0],'#9acbc3',4);
   mark(referenceRoute.at(-1),'#9acbc3',4);
-  mapLabel(g,'里斯本',[-12.3,40.6],18,'#bbdfd6',{align:'right'});
-  mapLabel(g,'明德卢',[-30,12.6],18,'#bbdfd6');
+  mapLabel(g,'德班',[30,-25.6],19,'#bbdfd6',{align:'right'});
+  mapLabel(g,'科伦坡',[82,10.5],19,'#bbdfd6');
   for (const key of [mode === 'open' ? 'closed':'open', mode]) {
     drawPartial(routes[key],visual[key].amount,visual[key].opacity);
   }
@@ -435,8 +435,8 @@ function render() {
 }
 
 const descriptions = {
-  before:'关闭前，欧洲至南亚的示意航线经过苏伊士运河。里斯本至佛得角明德卢港的航线无需经此。',
-  closed:'运河关闭后，欧洲至南亚的示意航线绕行好望角。里斯本至佛得角明德卢港的示意航线仍无需经运河。',
+  before:'关闭前，欧洲至南亚的示意航线经过苏伊士运河。德班至科伦坡的航线无需经此。',
+  closed:'运河关闭后，欧洲至南亚的示意航线绕行好望角。德班至科伦坡的示意航线仍无需经运河。',
   open:'运河重开后，欧洲至南亚的示意航线可再次经过苏伊士运河。不经运河的示意航线保持不变。'
 };
 function setRoute(next, animate = true) {
