@@ -118,6 +118,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 @media print{html{font-size:10pt}body{background:#fff}.wrap{width:100%}header,.segment,input{display:none}.hero,.map,.mapbar,.mapnote,footer{background:#fff;color:#17313a;box-shadow:none}.hero-grid{display:block;padding:0}.hero-copy{padding:0}.hero-copy h1{font-size:25pt}.lede,.hero-meta,.eyebrow,.dates time,.dates button,.mapnote small{color:#17313a}.map{display:none}.dates{margin:8px 0}.dates button{min-height:25px}.hero-meta{margin:4px 0;padding:3px 0}section{padding:13px 0}.infographic,.bars,.experiment{box-shadow:none;padding:9px}.flow,.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.flow li::after,.flow summary::after{display:none}.flow summary{padding:5px 8px;min-height:0}.flow details > :not(summary){display:block!important}.flow-content{padding:0 8px 6px}.two,.review,.timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.review article,.bars,.experiment,.timing,.metrics{break-inside:avoid}.metric{font-size:29pt}.result-head h2{font-size:20pt}#results{background:#fff}footer{padding:8px 0}}
 
 
+
+.evidence-panel{margin-top:22px;padding:clamp(18px,3vw,31px);background:#fffdf8;border:1px solid #c3d1c6;border-radius:14px}
+.evidence-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.evidence-heading h3{font-family:var(--editorial);font-size:clamp(1.35rem,3vw,2.03rem)}
+.evidence-source{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.evidence-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;padding-top:16px}
+.evidence-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.evidence-controls button{background:#f4f5ed;color:var(--darkteal);border:1px solid #c4d4cb;border-radius:6px;padding:5px 11px;font-size:.89rem}
+.evidence-controls [aria-pressed=true]{color:white;background:var(--darkteal);border-color:var(--darkteal)}
+.coefficient-axis,.coefficient-row > div:first-child{display:flex;justify-content:space-between;gap:10px}
+.coefficient-axis{font-size:.81rem;color:var(--muted);padding-bottom:3px}
+.coefficient-row{margin-top:7px}
+.coefficient-row strong{color:var(--darkteal);font-variant-numeric:tabular-nums}
+.coefficient-track{height:9px;border-radius:8px;background:repeating-linear-gradient(to right,#e4ebe2 0,#e4ebe2 calc(20% - 1px),#c6d4cc calc(20% - 1px),#c6d4cc 20%);overflow:hidden}
+.coefficient-track > div{height:100%;background:#78998d;border-radius:8px;transition:width .22s ease-out}
+#excluded-bar{background:#127c67}
+.coefficient-legend{margin-top:8px}
+.evidence-reading{padding:12px 16px;background:#edf3eb;border-radius:8px}
+.evidence-reading h4{margin:0 0 6px;color:var(--darkteal)}
+.evidence-reading p+p{margin-top:8px}
+.evidence-details{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+.evidence-details summary{cursor:pointer;font-weight:750}
+.evidence-details table{width:100%;border-collapse:collapse;font-size:.87rem;table-layout:fixed}
+.evidence-details caption{caption-side:top;text-align:left;color:var(--muted);padding:5px 0}
+.evidence-details th,.evidence-details td{text-align:left;border-bottom:1px solid var(--line);padding:5px 4px;overflow-wrap:anywhere}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.evidence-layout{grid-template-columns:minmax(0,1fr);gap:13px}.evidence-heading{align-items:start;flex-direction:column}.evidence-panel{margin-top:15px}.coefficient-axis{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.coefficient-track > div{transition:none}}
 </style>
 </head>
 <body>
@@ -135,17 +163,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 <section id="method"><div class="wrap">
 <div class="section-head"><p class="kicker">研究方法</p><h2>同一国家对，比较不同年份</h2><p class="desc">只有原先最省时的航线经过运河的国家对，才会因关闭而延长最短航行时间。展开流程节点查看数据和识别方法。</p></div>
 <ol class="steps flow" aria-label="航行时间、贸易额与人均收入的研究流程">
-<li><details open><summary>航行时间变化</summary><div class="flow-content"><p>运河关闭后，原先经运河最快的国家对须改走其他路线。论文按港口间<strong>最短往返航行天数</strong>衡量海运距离，计算时计入平均洋流。</p><p class="small">同一国家对在两个时期的航行时间可以不同。</p></div></details></li>
-<li><details><summary>双边贸易变化</summary><div class="flow-content"><p>论文使用 IMF 双边贸易数据（1958–1984），对双方实际报告的进出口记录取平均。引力回归控制<strong>国家对固定效应</strong>，吸收共同语言等稳定特征，并控制年份共同冲击。作者利用同一国家对的航行时间变化估计贸易反应。</p><p class="small">动态回归另用对数的一阶差分和滞后项研究贸易如何调整。</p></div></details></li>
-<li><details><summary>人均收入变化</summary><div class="flow-content"><p>收入采用世界银行实际人均 GDP（1960–1984）。收入也可能反过来影响贸易，因此作者用运河冲击构造<strong>贸易的工具变量</strong>。第一阶段预测总贸易额的对数，第二阶段用预测值估计实际人均 GDP 的弹性。</p><p class="small">因果解释要求运河冲击通过所度量的贸易额影响收入。</p></div></details></li>
+<li><details open><summary>航行时间变化</summary><div class="flow-content"><p>运河关闭后，原先经运河最快的国家对须改走其他路线。论文按港口间<strong>最短往返航行天数</strong>衡量海运距离，计算时计入平均洋流。</p><p class="small">只有开关运河会改变其最快航线的国家对，才直接受到航行时间冲击。</p></div></details></li>
+<li><details><summary>双边贸易变化</summary><div class="flow-content"><p>论文使用 IMF 双边贸易数据（1958–1984），每个国家对每年最多有四条进出口记录，作者对实际报告的记录取平均。样本排除内陆国、石油出口国、交战国及其直接邻国。引力回归控制<strong>国家对固定效应</strong>，吸收共同语言等稳定特征，并控制年份共同冲击。作者利用同一国家对的航行时间变化估计贸易反应。</p><p class="small">动态回归另用对数的一阶差分和滞后项研究贸易如何调整。</p></div></details></li>
+<li><details><summary>人均收入变化</summary><div class="flow-content"><p>收入采用世界银行实际人均 GDP（1960–1984）。收入也可能反过来影响贸易，因此作者用运河冲击构造<strong>贸易的工具变量</strong>。第一阶段预测总贸易额的对数，第二阶段用总贸易额对数的拟合值解释实际人均 GDP 的对数。两阶段均控制国家和年份固定效应。</p><p class="small">因果解释依赖排除限制。控制固定效应后，运河冲击须只通过回归所度量的贸易额影响收入。</p></div></details></li>
 </ol>
 </div></section>
 <section id="results"><div class="wrap"><article class="infographic" aria-labelledby="results-title">
 <div class="result-head"><div><p class="kicker">主要发现</p><h2 id="results-title">航行时间、贸易与收入</h2></div><span class="source">Feyrer（2021）</span></div>
 <div class="metrics">
-<article><div class="metric">−0.5</div><h3>长期双边贸易弹性</h3><p class="small">航行时间增加1%，双边贸易额长期约减少0.5%。</p><p class="evidence">图3</p></article>
+<article><div class="metric">−0.5</div><h3>双边贸易额对海运距离的长期弹性</h3><p class="small">航行时间增加1%，双边贸易额长期约减少0.5%。</p><p class="evidence">图3</p></article>
 <article><div class="metric"><span class="unit">约 </span>3<span class="unit"> 年</span></div><h3>双边贸易调整</h3><p class="small">贸易反应逐步显现。剔除过渡期后，基准估计的弹性绝对值更大。</p><p class="evidence">图3、表1</p></article>
-<article><div class="metric">0.15–0.25</div><h3>人均 GDP 对贸易的弹性</h3><p class="small">在识别假设下，总贸易额增加1%，实际人均 GDP 约提高0.15%至0.25%。</p><p class="evidence">表5</p></article>
+<article><div class="metric">0.15–0.25</div><h3>实际人均 GDP 对贸易额的弹性</h3><p class="small">在识别假设下，总贸易额增加1%，实际人均 GDP 约提高0.15%至0.25%。</p><p class="evidence">表5 · 工具变量估计</p></article>
 </div>
 <div class="two">
 <div class="bars" aria-label="距离弹性绝对值对照"><h3>两种距离弹性的量级</h3><div><div class="barhead"><span>运河冲击的长期估计</span><strong>约 0.5</strong></div><div class="track"><div class="fill" style="width:50%"></div></div></div><div><div class="barhead"><span>论文引用的传统估计均值</span><strong>约 0.9</strong></div><div class="track"><div class="fill alt" style="width:90%"></div></div></div><p class="small">横条为绝对值，满宽代表1。传统估计还可能反映与地理距离相关的文化和偏好。</p></div>
@@ -154,8 +182,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 <div class="timing"><h3>收入响应有两个起点</h3><div class="timeline">
 <article><div class="duration"><span>贸易变化</span><strong>第4年</strong><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p class="small">从贸易变化起算，三种工具变量设定下的人均 GDP 响应均显著（图10第三行）。</p></article>
 <article><div class="duration"><span>运输成本变化</span><strong>约5年</strong><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p class="small">从运输成本变化起算，计入贸易自身的调整，这是作者对收入传导时间的概括（第4.4节）。</p></article>
-</div></div></article></div></section>
-<section id="limits"><div class="wrap"><div class="section-head"><p class="kicker">贡献与局限</p><h2>证据能说明什么？</h2></div><div class="review"><article><h3>贡献</h3><p>关闭延长航行时间，重开则缩短航行时间。两次冲击的长期贸易反应量级接近（图4），为运输成本的解释提供了额外证据。</p></article><article><h3>局限</h3><p>收入估计依赖排除限制，即运河冲击通过回归所度量的贸易额影响收入。<strong>假设讨论。</strong> 即使年度贸易额基本不变，绕航也可能延迟零部件交货，迫使企业增加库存或短期减产。若这条渠道存在，收入估计就可能混入贸易额之外的影响。</p></article></div><details><summary>为什么重开和关闭的短期反应可能不同？</summary><p>重开大致提前一年已可预期，企业可能在重开前调整。论文提出这个解释，并未单独检验预期效应。</p></details></div></section>
+</div></div></article>
+<aside class="evidence-panel" aria-labelledby="evidence-title">
+<div class="evidence-heading"><div><p class="kicker">回到原文 · 表1第1–4列</p><h3 id="evidence-title">剔除过渡期后，估计有何变化？</h3></div><span class="evidence-source">Feyrer（2021）</span></div>
+<div class="evidence-layout">
+<div id="coefficient-chart">
+<div class="evidence-controls" role="group" aria-label="选择样本口径"><button type="button" data-panel="all" aria-pressed="true">全部国家对</button><button type="button" data-panel="balanced" aria-pressed="false">平衡面板</button></div>
+<div class="coefficient-axis"><span>双边贸易弹性的绝对值</span><span>0 至 0.5</span></div>
+<div class="coefficient-row"><div><span>纳入过渡期</span><strong id="included-value">−0.149</strong></div><div class="coefficient-track"><div id="included-bar" style="width:29.8%"></div></div></div>
+<div class="coefficient-row"><div><span>剔除过渡期</span><strong id="excluded-value">−0.266</strong></div><div class="coefficient-track"><div id="excluded-bar" style="width:53.2%"></div></div></div>
+<p class="small coefficient-legend">条形按绝对值绘制，右侧数字为有符号的回归系数。</p>
+<p id="coefficient-status" class="visually-hidden" role="status"></p>
+</div>
+<div class="evidence-reading"><h4>如何读这组结果</h4><p id="coefficient-reading">在全部国家对中，剔除过渡期后，弹性的绝对值从0.149增至0.266。</p><p>过渡期为1967–1969年和1975–1977年。两种样本下的结果都与贸易需要时间调整的解释相符。</p><p class="small">平衡面板仅保留样本期间贸易数据连续的国家对。</p></div>
+</div>
+<details class="evidence-details"><summary>查看论文表1的四项点估计</summary><table><caption>双边贸易额对海运距离的弹性</caption><thead><tr><th scope="col">样本</th><th scope="col">纳入过渡期</th><th scope="col">剔除过渡期</th></tr></thead><tbody><tr><th scope="row">全部国家对</th><td>−0.149（第1列）</td><td>−0.266（第2列）</td></tr><tr><th scope="row">平衡面板</th><td>−0.312（第3列）</td><td>−0.458（第4列）</td></tr></tbody></table></details>
+</aside>
+</div></section>
+<section id="limits"><div class="wrap"><div class="section-head"><p class="kicker">贡献与局限</p><h2>证据能说明什么？</h2></div><div class="review"><article><h3>贡献</h3><p>关闭延长航行时间，重开则缩短航行时间。两次冲击的长期贸易反应量级接近（图4），为运输成本的解释提供了额外证据。</p></article><article><h3>局限</h3><p>收入估计依赖排除限制，即控制固定效应后，运河冲击只通过回归所度量的贸易额影响收入。<strong>假设讨论。</strong> 即使年度贸易额基本不变，绕航也可能延迟零部件交货，迫使企业增加库存或短期减产。若这条渠道存在，收入估计就可能混入贸易额之外的影响。</p></article></div><details><summary>为什么重开和关闭的短期反应可能不同？</summary><p>重开大致提前一年已可预期，企业可能在重开前调整。论文提出这个解释，并未单独检验预期效应。</p></details></div></section>
 </main>
 <footer><div class="wrap"><span>James Feyrer（2021），<em>Journal of Development Economics</em>，153，102708</span><a href="https://doi.org/10.1016/j.jdeveco.2021.102708">查看论文</a></div></footer>
 <script>
@@ -365,6 +409,32 @@ slider.addEventListener('input',()=>calculate(true));
 calculate();
 
 
+
+const panels = {
+  all:{name:'全部国家对',included:0.149,excluded:0.266},
+  balanced:{name:'平衡面板',included:0.312,excluded:0.458}
+};
+const panelButtons = [...document.querySelectorAll('[data-panel]')];
+const panelValues = {
+  included:document.querySelector('#included-value'),
+  excluded:document.querySelector('#excluded-value')
+};
+const panelBars = {
+  included:document.querySelector('#included-bar'),
+  excluded:document.querySelector('#excluded-bar')
+};
+function showPanel(key) {
+  const panel = panels[key];
+  panelButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.panel === key)));
+  for (const period of ['included','excluded']) {
+    panelValues[period].textContent = '−'+panel[period].toFixed(3);
+    panelBars[period].style.width = (200*panel[period])+'%';
+  }
+  const summary = '在'+panel.name+'中，剔除过渡期后，弹性的绝对值从'+panel.included.toFixed(3)+'增至'+panel.excluded.toFixed(3)+'。';
+  document.querySelector('#coefficient-reading').textContent = summary;
+  document.querySelector('#coefficient-status').textContent = summary;
+}
+panelButtons.forEach(button=>button.addEventListener('click',()=>showPanel(button.dataset.panel)));
 </script>
 </body>
 </html>
