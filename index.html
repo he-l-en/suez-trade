@@ -270,13 +270,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 <p class="small guide-cite">图形裁自论文图3（第7页）。纵轴小数补写了前导零，浅色区是网页的阅读标记。</p>
 </section>
 </div></section>
-<section id="limits"><div class="wrap"><div class="section-head"><p class="kicker">贡献与局限</p><h2>证据能说明什么？</h2></div><div class="review"><article><h3>贡献</h3><p>关闭延长受影响航线的航行时间，重开则缩短航行时间。图4把两次冲击统一为同一方向来比较，长期贸易反应量级接近，重开的反应略小。</p></article><article><h3>局限</h3><p>收入估计依赖排除限制，即控制固定效应后，运河冲击只通过回归所度量的贸易额影响收入。<strong>假设讨论。</strong> 即使年度贸易额基本不变，绕航也可能延迟零部件交货，迫使企业增加库存或短期减产。若这条渠道存在，收入估计就可能混入贸易额之外的影响。</p></article></div><details><summary>为什么重开和关闭的短期反应可能不同？</summary><p>论文指出，关闭事先未被预期，重开约提前一年可预期。企业可能在重开前调整，论文把这作为可能的解释。</p></details>
+<section id="limits"><div class="wrap"><div class="section-head"><p class="kicker">贡献与局限</p><h2>证据能说明什么？</h2></div><div class="review"><article><h3>贡献</h3><p>关闭延长受影响航线的航行时间，重开则缩短航行时间。图4把两次冲击统一为同一方向来比较，长期贸易反应量级接近，重开的反应略小。</p></article><article><h3>局限</h3><p>收入估计依赖排除限制，即控制固定效应后，运河冲击只通过回归所度量的贸易额影响收入。<strong>假设讨论。</strong> 即使年度贸易额变化不大，绕航也可能延长进口零部件的交货时间，企业可能需要多备库存。若延迟持续，当年产出也会受影响。若这条渠道存在，收入估计就可能混入贸易额之外的影响。</p></article></div><details><summary>为什么重开和关闭的短期反应可能不同？</summary><p>论文指出，关闭事先未被预期，重开约提前一年可预期。企业可能在重开前调整，论文把这作为可能的解释。</p></details>
 <section class="causal" aria-labelledby="causal-title" data-scenario="assumed">
 <div class="evidence-heading"><div><p class="kicker">贡献与局限 · 排除限制</p><h3 id="causal-title">绕航会只通过贸易额影响收入吗？</h3></div></div>
 <div class="guide-controls" role="group" aria-label="选择因果路径的假设"><button type="button" data-cause="assumed" aria-pressed="true">识别假设</button><button type="button" data-cause="alternative" aria-pressed="false">加入一种可能渠道</button></div>
 <p class="path-caption">工具变量识别所依赖的路径</p>
 <div class="cause-chain" aria-label="绕航导致贸易额变化，进而影响实际人均国内生产总值"><span>绕航</span><i aria-hidden="true"></i><span>贸易额变化</span><i aria-hidden="true"></i><span>实际人均 GDP</span></div>
-<div id="extra-path" hidden><p class="path-caption">可能绕开贸易额的路径</p><div class="cause-chain cause-extra" aria-label="绕航可导致交货延迟与库存成本变化，进而影响实际人均国内生产总值"><span>绕航</span><i aria-hidden="true"></i><span>交货延迟与库存成本</span><i aria-hidden="true"></i><span>实际人均 GDP</span></div></div>
+<div id="extra-path" hidden><p class="path-caption">可能绕开贸易额的路径</p><div class="cause-chain cause-extra" aria-label="绕航可能延长交货时间，若延迟持续，则可能影响当年产出和实际人均国内生产总值"><span>绕航</span><i aria-hidden="true"></i><span>交货延迟持续</span><i aria-hidden="true"></i><span>实际人均 GDP</span></div></div>
 <p id="cause-note" class="guide-reading" aria-live="polite">因果解释依赖排除限制。控制固定效应后，运河冲击须只通过回归所度量的总贸易额影响收入。</p>
 </section>
 </div></section>
@@ -566,7 +566,7 @@ causeButtons.forEach(button=>button.addEventListener('click',()=>{
   causeButtons.forEach(control=>control.setAttribute('aria-pressed',String(control === button)));
   extraPath.hidden = !alternative;
   causeNote.textContent = alternative ?
-    '如果交货延迟和库存成本即使在年度贸易额基本不变时也会影响产出，排除限制就可能不成立。这条路径是报告提出的可能性，论文没有单独检验这条路径。' :
+    '绕航可能延长进口零部件的交货时间，企业可能需要多备库存。若延迟持续，当年产出也会受影响。如果这个影响在年度贸易额变化不大时仍然存在，排除限制就可能不成立。论文没有单独检验这条可能路径。' :
     assumedNote;
 }));
 </script>
