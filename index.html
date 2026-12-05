@@ -164,10 +164,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 1
 .guide-plots figure{min-width:0;background:white;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
 .guide-plots img{width:100%;display:block;height:auto}
 .guide-plots figcaption{font-weight:750;color:var(--darkteal);font-size:.88rem}
-.plot-window{position:relative}
+.plot-window{position:relative;--year-three:54%}
 .plot-highlight{position:absolute;top:12%;bottom:17%;left:8%;width:9%;border:1px solid #247864;background:#38a79828;pointer-events:none;transition:left .23s,width .23s}
-[data-step=adjust] .plot-highlight{left:9%;width:46%}
-[data-step=long] .plot-highlight{left:64%;width:33%}
+[data-step=adjust] .plot-highlight{left:9%;width:calc(var(--year-three) - 9%)}
+[data-step=long] .plot-highlight{left:var(--year-three);width:calc(97% - var(--year-three))}
 .guide-reading{margin-top:12px;padding:10px 13px;background:#edf3eb;border-radius:8px}
 .guide-reading strong{color:var(--darkteal)}
 .guide-cite{margin-top:7px}
@@ -543,7 +543,7 @@ panelButtons.forEach(button=>button.addEventListener('click',()=>showPanel(butto
 const figureNotes = {
   shock:['从横轴第0年读起','第0年指冲击发生当年。图3估计海运距离一次上升并维持在较高水平后，双边贸易额的反应如何随时间累积。'],
   adjust:['关注前几年的调整','作者将调整时间概括为约三年。平衡面板在第3年已接近后期量级，全样本曲线有波动，到第4年才接近其后期水平。'],
-  long:['看后期的量级','全样本第4至6年的点估计约为 −0.6，平衡面板后期约为 −0.5。作者把长期反应概括为约 −0.5，即航行时间增加1%，双边贸易额长期约减少0.5%。']
+  long:['从第3年接着看','从第3年沿曲线往后看，平衡面板已接近 −0.5，全样本在第4年才接近后期水平，第4至6年的点估计约为 −0.6。作者将长期弹性概括为约 −0.5，即航行时间增加1%，双边贸易额长期约减少0.5%。']
 };
 const reader = document.querySelector('.paper-guide');
 const readButtons = [...reader.querySelectorAll('[data-read]')];
